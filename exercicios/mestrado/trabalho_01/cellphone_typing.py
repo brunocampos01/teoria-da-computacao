@@ -1,5 +1,5 @@
 class TrieNode:
-    """A node in the trie structure"""
+    """Um nó na estrutura trie"""
 
     def __init__(self, char: str):
         # a letra armazenada neste nó
@@ -50,37 +50,8 @@ class Trie:
         return total_keystrokes
 
 
-tree = Trie()
-
-
 def main():
-    # list_words = ['hello', 'hell', 'heaven', 'goodbye']
-    # tree.insert("hello")
-    # tree.insert("hell")
-    # tree.insert("heaven")
-    # tree.insert("goodbye")
-
-    # list_words = ['hi', 'he', 'h']
-    # tree.insert("hi")
-    # tree.insert("he")
-    # tree.insert("h")
-
-    # list_words = ['structure', 'structures', 'ride', 'riders', 'stress', 'solstice', 'ridiculous']
-    # tree.insert("structure")
-    # tree.insert("structures")
-    # tree.insert("ride")
-    # tree.insert("riders")
-    # tree.insert("stress")
-    # tree.insert("solstice")
-    # tree.insert("ridiculous")
-
-    # ans = 0
-    # for i in list_words:
-    #     print(i)
-    #     ans += tree.get_total_keystrokes_by_word(word=i)
-    #
-    # print(round(ans / len(list_words), 2))
-
+    tree = Trie()
     n = int(input())
     while 1 <= n <= 10 * 5:
         list_words = []
@@ -95,7 +66,7 @@ def main():
         )
 
         # média de pressionamentos de tecla por dicionário
-        print(round(ans / len(list_words), 2))
+        print(round(float(ans) / float(len(list_words)), 2))
 
         # a soma dos comprimentos de todas as palavras é no máximo 10 ^ 6
         total_len = [len(w) for w in list_words][0]
