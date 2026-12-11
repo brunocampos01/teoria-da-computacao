@@ -1,7 +1,13 @@
 # Homework 01: Cellphone Typing
+Solução do problema UVa 12526 (Cellphone Typing). Ver o enunciado em `trabalho_1-automato-de-sufixos.pdf`.
+
+- Rodar: `python cellphone_typing.py < input.txt`
+- Testes: `python -m unittest cellphone_typing_tests`
+
+## Notes
 - A suffix automaton is a powerful data structure that allows solving many string-related problems.
 - prefix tree
-- Trie it is probably the **most basic and intuitive tree-based data structure designed for use with strings**.
+- Trie is probably the **most basic and intuitive tree-based data structure designed for use with strings**.
 
 ## Automata Example
 
@@ -39,6 +45,6 @@ class Trie:
         new_node = TrieNode(char)
         node.children[char] = new_node
         node = new_node
-        
-   node.is_end = True
+
+    node.is_end = True
 ```

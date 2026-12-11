@@ -1,78 +1,78 @@
+"""Cellphone Typing (UVa 12526) resolvido com uma trie.
+
+Entrada: vários casos de teste até EOF. Cada caso tem um inteiro N
+(1 <= N <= 10^5) seguido de N palavras distintas (minúsculas, até 80 letras).
+Saída: para cada caso, a média de teclas pressionadas por palavra, com 2 casas.
+
+Regra do teclado: a primeira letra sempre é digitada. Depois disso, o sistema
+completa a palavra sozinho enquanto só existe um caminho possível; uma nova
+tecla só é necessária quando o nó atual tem mais de um filho ou quando ele já
+é o fim de uma palavra do dicionário.
+"""
+
+import sys
+from typing import Iterable, Iterator, List
+
+
 class TrieNode:
     """Um nó na estrutura trie"""
 
-    def __init__(self, char: str):
-        # a letra armazenada neste nó
-        self.char = char
-        # pode ser o fim de uma palavra
-        self.is_end = False
+    __slots__ = ("children", "is_end")
+
+    def __init__(self) -> None:
         # um dicionário de nós filhos onde chaves são caracteres e os valores são nós
         self.children = {}
+        # pode ser o fim de uma palavra
+        self.is_end = False
 
 
 class Trie:
-    def __init__(self):
-        self.root = TrieNode("")
+    def __init__(self) -> None:
+        self.root = TrieNode()
 
     def insert(self, word: str) -> None:
         node = self.root
-
         for char in word:
-            # Verifica se o nó filho contem o caractere da word
-            if char in node.children:
-                node = node.children[char]
-            else:
-                # se não encontrado, cria o novo nó na trie
-                new_node = TrieNode(char)
-                node.children[char] = new_node
-                node = new_node
-
+            # se não encontrado, cria o novo nó na trie
+            node = node.children.setdefault(char, TrieNode())
         node.is_end = True
 
-    def get_total_keystrokes_by_word(self, word: str) -> int:
-        """
-        Obtém o total de teclas digitadas
-        """
+    def keystrokes(self, word: str) -> int:
+        """Obtém o total de teclas digitadas para escrever `word`."""
         node = self.root
-        total_keystrokes = 0
+        # a primeira letra é sempre digitada
+        total = 1
+        node = node.children[word[0]]
 
-        for char in word:
-            total_child = len(node.children.keys())
-
-            # se o nó da trie é final ou se total_child é maior do q 1, então conta mais uma tecla
-            if total_child > 1 or node.is_end is True:
-                # print(f'typing   {node.children.keys()}')
-                total_keystrokes += 1
-
-            # próximo node da trie
+        for char in word[1:]:
+            # uma nova tecla só é necessária se há escolha a fazer
+            if len(node.children) > 1 or node.is_end:
+                total += 1
             node = node.children[char]
 
-        return total_keystrokes
+        return total
 
 
-def main():
+def average_keystrokes(words: List[str]) -> float:
+    """Média de teclas pressionadas por palavra do dicionário."""
     tree = Trie()
-    n = int(input())
-    while 1 <= n <= 10 * 5:
-        list_words = []
-        word = str(input())[:80]  # contém uma string não vazia de no máximo 80 letras minúsculas
-        list_words.append(word)
+    for word in words:
         tree.insert(word)
-
-        # obtem uma quantidade de teclas digitadas a partir de um dicionário de palavras
-        ans = sum(
-            tree.get_total_keystrokes_by_word(word=word)
-            for word in list_words
-        )
-
-        # média de pressionamentos de tecla por dicionário
-        print(round(float(ans) / float(len(list_words)), 2))
-
-        # a soma dos comprimentos de todas as palavras é no máximo 10 ^ 6
-        total_len = [len(w) for w in list_words][0]
-        if total_len >= 10 * 6:
-            break
+    return sum(tree.keystrokes(word) for word in words) / len(words)
 
 
-if __name__ == '__main__':
+def solve(tokens: Iterable[str]) -> Iterator[str]:
+    """Lê os casos de teste de `tokens` e devolve uma linha de saída por caso."""
+    it = iter(tokens)
+    for n in it:
+        words = [next(it) for _ in range(int(n))]
+        yield f"{average_keystrokes(words):.2f}"
+
+
+def main() -> None:
+    for line in solve(sys.stdin.read().split()):
+        print(line)
+
+
+if __name__ == "__main__":
     main()

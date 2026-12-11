@@ -125,3 +125,13 @@ dmypy.json
 # IDE, text editor
 .idea/
 .vscode/*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# C/C++ build outputs
+*.o
+*.out
+*.exe

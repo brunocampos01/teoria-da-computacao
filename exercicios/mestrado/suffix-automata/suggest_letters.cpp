@@ -1,9 +1,12 @@
-#include <bits/stdc++.h>
+#include <cstdio>
+#include <cstring>
 #include <iostream>
+#include <string>
+#include <vector>
 using namespace std;
-#define D(x)  cout<< #x " = "<<(x)<<endl
 
-const int MAXS = 2000000 + 20 + 2;
+// soma dos tamanhos <= 10^6, + 1 "$" por palavra (N <= 10^5), + raiz
+const int MAXS = 1000000 + 100000 + 2;
 
 // prefix tree
 struct Trie {
@@ -58,9 +61,6 @@ int main(){
       cin >> words[i];
       words[i] += "$"; // adiciona $ no fim da word
       tree.add(words[i].c_str());
-      printf("%c\n", i);
-      printf("%s\n", words[i].c_str());
-      printf("%d\n", n);
     }
     double ans = 0;
     for (int i = 0; i < n; ++i)

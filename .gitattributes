@@ -1,108 +1,64 @@
 # doc: https://git-scm.com/docs/gitattributes
 
 ###############################################################################
-# Set default behavior to automatically normalize line endings.
+# Default: let Git detect text files and normalize them to LF.
 ###############################################################################
-* text=auto
-* text eol=lf
+* text=auto eol=lf
 
-# Documents
-*.doc  diff=astextplain
-*.DOC  diff=astextplain
-*.docx diff=astextplain
-*.DOCX diff=astextplain
-*.dot  diff=astextplain
-*.DOT  diff=astextplain
-*.pdf  diff=astextplain
-*.PDF  diff=astextplain
-*.rtf  diff=astextplain
-*.RTF  diff=astextplain
-
-*.gitattributes text
+###############################################################################
+# Text files
+###############################################################################
+.gitattributes  text
 .gitignore      text
 *.md            text
-*.css           text diff=css
-*.df            text
-*.htm           text diff=html
-*.html          text diff=html
-*.js            text
-*.jsp           text
-*.jspf          text
-*.jspx          text
-*.properties    text
-*.tld           text
-*.tag           text
-*.tagx          text
+*.txt           text
+*.py            text diff=python
+*.c             text diff=cpp
+*.cpp           text diff=cpp
+*.h             text diff=cpp
+*.hpp           text diff=cpp
+*.java          text diff=java
+*.jff           text
 *.xml           text
-###############################################################################
-# Binary Files
+*.html          text diff=html
+*.css           text diff=css
+*.js            text
+*.json          text
+*.ipynb         text
 
-# image, video and compress files are treated as binary by default and should not be modified.
 ###############################################################################
+# Binary files: never convert line endings.
+###############################################################################
+# Documents (show extracted text in diffs where a textconv is set up)
+*.pdf           binary diff=astextplain
+*.PDF           binary diff=astextplain
+*.doc           binary diff=astextplain
+*.docx          binary diff=astextplain
+*.rtf           binary diff=astextplain
+
+# Images, media and archives
 *.png           binary
 *.jpg           binary
 *.jpeg          binary
 *.gif           binary
 *.ico           binary
-*.mov           binary
-*.mp4           binary
+*.svg           text
 *.mp3           binary
-*.flv           binary
-*.fla           binary
-*.swf           binary
-*.gz            binary
+*.mp4           binary
+*.mov           binary
 *.zip           binary
+*.gz            binary
 *.tar           binary
 *.7z            binary
 *.ttf           binary
 
-###############################################################################
-# Python
-###############################################################################
-
-# Source files
-# ============
-*.pxd    text diff=python eol=lf
-*.py     text diff=python eol=lf
-*.py3    text diff=python eol=lf
-*.pyw    text diff=python eol=lf
-*.pyx    text diff=python eol=lf
-*.pyz    text diff=python eol=lf
-*.pyi    text diff=python eol=lf
-
-# Binary files
-# ============
-*.db     binary
-*.p      binary
-*.pkl    binary
-*.pickle binary
-*.pyc    binary
-*.pyd    binary
-*.pyo    binary
-
-# Jupyter notebook
-*.ipynb  text eol=lf
-
-###############################################################################
-# Java
-###############################################################################
-
-# Binary files
-# ============
-*.class         binary
-*.dll           binary
-*.ear           binary
+# Java / Python build outputs
 *.jar           binary
+*.class         binary
+*.pyc           binary
+*.pyd           binary
+*.pyo           binary
+*.pkl           binary
 *.so            binary
-*.war           binary
-*.jks           binary
-
-
-###############################################################################
-# Syntax 
-###############################################################################
-# Example of a `.gitattributes` file which reclassifies `.rb` files as Java:
-*.rb linguist-language=Java
-*.java linguist-language=Java
-*.py linguist-language=Python
-*.pl linguist-language=Prolog
+*.dll           binary
+*.exe           binary
